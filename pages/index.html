@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Spring Framework Demo – Mohammad Maroof</title>
+		<link rel="stylesheet" href="../assets/styles.css" />
+	</head>
+	<body>
+		<header>
+			<h1>Spring Framework Concepts Simulation</h1>
+			<p>Mohammad Maroof • Reg No: RA2311003011703</p>
+		</header>
+
+		<nav>
+			<a href="#" data-section="students" tabindex="0">Students</a>
+			<a href="#" data-section="books" tabindex="0">Books</a>
+			<a href="#" data-section="profiles" tabindex="0">Profiles</a>
+			<a href="#" data-section="di" tabindex="0">Dependency Injection</a>
+			<a href="#" data-section="admin" tabindex="0">Admin</a>
+			<a href="#" id="logoutBtn" style="display: none">Logout</a>
+		</nav>
+
+		<main>
+			<!-- Login -->
+			<div id="loginMessage"></div>
+			<section id="login" class="active card">
+				<h2>Login</h2>
+				<form onsubmit="event.preventDefault(); login();">
+					<label for="username">Username:</label>
+					<input type="text" id="username" placeholder="Enter username" required />
+
+					<label for="password">Password:</label>
+					<input type="password" id="password" placeholder="Enter password" required />
+
+					<button type="submit">Login</button>
+				</form>
+				<div class="hint">
+					<strong>Login Credentials:</strong>
+					🧑‍💼 Admin → <code>admin / admin123</code><br />
+					👤 User → <code>user / user123</code>
+				</div>
+			</section>
+
+			<!-- Students -->
+			<section id="students" class="card">
+				<h2>Student Portal</h2>
+				<form id="studentForm">
+					<label for="studentName">Student Name:</label>
+					<input type="text" id="studentName" placeholder="Enter student name" required />
+					<label for="studentDept">Department:</label>
+					<input type="text" id="studentDept" placeholder="Enter department" required />
+					<button type="submit">Add Student</button>
+				</form>
+				<table>
+					<thead>
+						<tr>
+							<th>Name</th>
+							<th>Department</th>
+						</tr>
+					</thead>
+					<tbody id="studentList"></tbody>
+				</table>
+			</section>
+
+			<!-- Books -->
+			<section id="books" class="card">
+				<h2>Book Management</h2>
+				<form id="bookForm">
+					<label for="bookTitle">Book Title:</label>
+					<input type="text" id="bookTitle" placeholder="Book Title" required />
+					<label for="bookAuthor">Author:</label>
+					<input type="text" id="bookAuthor" placeholder="Author" required />
+					<button type="submit">Add Book</button>
+				</form>
+				<table>
+					<thead>
+						<tr>
+							<th>Title</th>
+							<th>Author</th>
+						</tr>
+					</thead>
+					<tbody id="bookList"></tbody>
+				</table>
+			</section>
+
+			<!-- Profiles -->
+			<section id="profiles" class="card">
+				<h2>Profile Configuration</h2>
+				<p class="subtle">Simulating Spring Boot Profiles</p>
+				<label for="profileSelect">Select Active Profile:</label>
+				<select id="profileSelect" onchange="switchProfile()">
+					<option value="mysql">MySQL</option>
+					<option value="postgres">PostgreSQL</option>
+				</select>
+				<p id="profileOutput" class="output-status">Current Profile: MySQL Database connected</p>
+			</section>
+
+			<!-- Dependency Injection -->
+			<section id="di" class="card">
+				<h2>Dependency Injection Simulation</h2>
+				<p class="subtle">Simulates Spring's <code>@Autowired</code> and <code>@Qualifier</code>.</p>
+				<label for="repoSelect">Select Repository:</label>
+				<select id="repoSelect" onchange="switchRepo()">
+					<option value="mysqlRepo">MySQL Repository</option>
+					<option value="postgresRepo">PostgreSQL Repository</option>
+				</select>
+				<p id="repoOutput" class="output-status">Active Repository: MySQL Repository injected into EmployeeService.</p>
+			</section>
+
+			<!-- Admin -->
+			<section id="admin" class="card">
+				<h2>Admin Panel</h2>
+				<p id="adminMsg" class="output-error">You must be logged in as an Admin to access this section.</p>
+				<div id="adminContent" style="display: none">
+					<p>✅ Welcome, Admin! Here you can manage system configurations and user access.</p>
+				</div>
+			</section>
+		</main>
+		<script src="../scripts/script.js"></script>
+	</body>
+</html>
